@@ -1,9 +1,11 @@
 import React, { useState, useContext, useEffect } from "react"
+import { useNavigate } from "react-router-dom"
 import { AnimalContext } from "./AnimalProvider"
 import Animal from "./Animal"
 import "./Animals.css"
 
-export const AnimalList = ({ history }) => {
+export const AnimalList = () => {
+    const navigate = useNavigate()
     const { getAnimals, animals, searchTerms } = useContext(AnimalContext)
 
     const [filteredAnimals, setFiltered] = useState([])
@@ -25,7 +27,7 @@ export const AnimalList = ({ history }) => {
 
     return (
         <div style={{ marginTop: "2rem"}}>
-            <button onClick={() => history.push("/animals/create")}>
+            <button onClick={() => navigate("/animals/create")}>
                 Make Reservation
             </button>
             <div className="animals">

@@ -1,17 +1,19 @@
 import React, { useContext, useEffect, useState } from "react"
+import { useNavigate, useParams } from "react-router-dom"
 import { AnimalContext } from "./AnimalProvider"
 import "./Animals.css"
 
-export const AnimalDetails = (props) => {
+export const AnimalDetails = () => {
+    const navigate = useNavigate()
+    const { animalId } = useParams()
     const { releaseAnimal, getAnimalById } = useContext(AnimalContext)
 
     const [animal, setAnimal] = useState({ location: {}, customer: {} })
 
     useEffect(() => {
-        const animalId = parseInt(props.match.params.animalId)
-        getAnimalById(animalId)
+        getAnimalById(parseInt(animalId))
             .then(setAnimal)
-    }, [])
+    }, [animalId])
 
     return (
         <section className="animal">
@@ -21,10 +23,10 @@ export const AnimalDetails = (props) => {
             <div className="animal__owner">Customer: {animal.customer.name}</div>
             <div className="animal__treatment">Status: {animal.status}</div>
 
-            <button onClick={() => releaseAnimal(animal.id).then(() => props.history.push("/animals"))} >Release Animal</button>
+            <button onClick={() => releaseAnimal(animal.id).then(() => navigate("/animals"))} >Release Animal</button>
 
             <button onClick={() => {
-                props.history.push(`/animals/edit/${animal.id}`)
+                navigate(`/animals/edit/${animal.id}`)
             }}>Edit</button>
         </section>
     )

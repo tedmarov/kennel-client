@@ -28,10 +28,8 @@ export const LocationList = () => {
                             <section className="card-body">
 
                                 <Link className="card-link"
-                                    to={{
-                                        pathname: `/locations/${location.id}`,
-                                        state: { chosenLocation: location }
-                                    }}>
+                                    to={`/locations/${location.id}`}
+                                    state={{ chosenLocation: location }}>
                                     <h2 className="card-title">{location.name}</h2>
                                 </Link>
 

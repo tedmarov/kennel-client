@@ -1,10 +1,12 @@
 import React, { useContext, useRef, useEffect } from "react"
+import { useNavigate } from "react-router-dom"
 import { EmployeeContext } from "./EmployeeProvider"
 import { LocationContext } from "../location/LocationProvider"
 import { AnimalContext } from "../animal/AnimalProvider"
 import "./Employees.css"
 
-export const EmployeeForm = (burrito) => {
+export const EmployeeForm = () => {
+    const navigate = useNavigate()
     const { addEmployee } = useContext(EmployeeContext)
     const { locations, getLocations } = useContext(LocationContext)
     const { animals, getAnimals } = useContext(AnimalContext)
@@ -46,7 +48,7 @@ export const EmployeeForm = (burrito) => {
                 locationId,
                 animalId
             })
-            .then(() => burrito.history.push("/employees"))
+            .then(() => navigate("/employees"))
         }
     }
 

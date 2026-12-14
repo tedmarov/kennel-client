@@ -1,9 +1,10 @@
 import React, { useRef } from "react"
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Login.css"
 
 
-export const Login = props => {
+export const Login = () => {
+    const navigate = useNavigate()
     const email = useRef()
     const password = useRef()
     const existDialog = useRef()
@@ -22,7 +23,7 @@ export const Login = props => {
             .then(exists => {
                 if (exists && exists.password === password.current.value) {
                     localStorage.setItem("kennel_customer", exists.id)
-                    props.history.push("/")
+                    navigate("/")
                 } else if (exists && exists.password !== password.current.value) {
                     passwordDialog.current.showModal()
                 } else if (!exists) {

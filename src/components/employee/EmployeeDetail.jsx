@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useContext } from "react"
+import { useParams } from "react-router-dom"
 import { AnimalContext } from "../animal/AnimalProvider"
 import { LocationContext } from "../location/LocationProvider"
 import { EmployeeContext } from "./EmployeeProvider"
 import "./Employees.css"
 
 
-export const EmployeeDetail = (props) => {
+export const EmployeeDetail = () => {
+    const { employeeId } = useParams()
     const { animals, getAnimals } = useContext(AnimalContext)
     const { locations, getLocations } = useContext(LocationContext)
     const { employees, getEmployees } = useContext(EmployeeContext)
@@ -23,17 +25,17 @@ export const EmployeeDetail = (props) => {
     useEffect(() => {
         const animal = animals.find(a => a.id === employee.animalId) || {}
         setAnimal(animal)
-    }, [animals])
+    }, [animals, employee.animalId])
 
     useEffect(() => {
-        const employee = employees.find(e => e.id === parseInt(props.match.params.employeeId)) || {}
+        const employee = employees.find(e => e.id === parseInt(employeeId)) || {}
         setEmployee(employee)
-    }, [employees])
+    }, [employees, employeeId])
 
     useEffect(() => {
         const location = locations.find(l => l.id === employee.locationId) || {}
         setLocation(location)
-    }, [locations])
+    }, [locations, employee.locationId])
 
     return (
         <section className="employee">
