@@ -1,9 +1,10 @@
 import React, { useContext, useEffect } from "react"
 import { EmployeeContext } from "./EmployeeProvider"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import "./Employees.css"
 
-export const EmployeeList = props => {
+export const EmployeeList = () => {
+    const navigate = useNavigate()
     const { employees, getEmployees } = useContext(EmployeeContext)
 
     useEffect(() => {
@@ -14,7 +15,7 @@ export const EmployeeList = props => {
         <div style={{ margin: "0rem 3rem"}}>
             <h1>Employees</h1>
 
-            <button onClick={() => props.history.push("/employees/create")}>
+            <button onClick={() => navigate("/employees/create")}>
                 Add Employee
             </button>
 

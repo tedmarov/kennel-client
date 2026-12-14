@@ -57,6 +57,37 @@ fieldset {
     background-repeat: no-repeat;
 }
 
+.form--login.form--register {
+    box-sizing: border-box;
+    width: min(100%, 45rem);
+    min-width: 0;
+    padding: 1.5rem;
+}
+
+.form--register > fieldset,
+.register-name-fields {
+    max-width: 27rem;
+}
+
+.register-name-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.form--register .form-control,
+.form--login.form--register > fieldset > input {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+@media (max-width: 480px) {
+    .register-name-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
 .button--close {
     position: relative;
     bottom: -2rem;

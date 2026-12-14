@@ -1,9 +1,12 @@
 import React, { useContext, useState, useEffect } from "react"
+import { useNavigate, useParams } from "react-router-dom"
 import { AnimalContext } from "./AnimalProvider"
 import { LocationContext } from "../location/LocationProvider"
 
 
-export const AnimalForm = (props) => {
+export const AnimalForm = () => {
+    const navigate = useNavigate()
+    const { animalId } = useParams()
     // Use the required context providers for data
     const { locations, getLocations } = useContext(LocationContext)
     const { addAnimal, animals, updateAnimal, getAnimals } = useContext(AnimalContext)
@@ -12,7 +15,7 @@ export const AnimalForm = (props) => {
     const [animal, setAnimal] = useState({})
 
     // Is there a a URL parameter??
-    const editMode = props.match.params.hasOwnProperty("animalId")  // true or false
+    const editMode = animalId !== undefined
 
     const handleControlledInputChange = (event) => {
         /*
@@ -33,8 +36,7 @@ export const AnimalForm = (props) => {
     */
     const getAnimalInEditMode = () => {
         if (editMode) {
-            const animalId = parseInt(props.match.params.animalId)
-            const selectedAnimal = animals.find(a => a.id === animalId) || {}
+            const selectedAnimal = animals.find(a => a.id === parseInt(animalId)) || {}
             setAnimal(selectedAnimal)
         }
     }
@@ -48,7 +50,7 @@ export const AnimalForm = (props) => {
     // Once provider state is updated, determine the animal (if edit)
     useEffect(() => {
         getAnimalInEditMode()
-    }, [animals])
+    }, [animals, animalId])
 
 
     const constructNewAnimal = () => {
@@ -67,7 +69,7 @@ export const AnimalForm = (props) => {
                     status: animal.status,
                     customerId: parseInt(localStorage.getItem("kennel_customer"))
                 })
-                    .then(() => props.history.push("/animals"))
+                    .then(() => navigate("/animals"))
             } else {
                 // POST
                 addAnimal({
@@ -77,7 +79,7 @@ export const AnimalForm = (props) => {
                     status: animal.status,
                     customerId: parseInt(localStorage.getItem("kennel_customer"))
                 })
-                    .then(() => props.history.push("/animals"))
+                    .then(() => navigate("/animals"))
             }
         }
     }
